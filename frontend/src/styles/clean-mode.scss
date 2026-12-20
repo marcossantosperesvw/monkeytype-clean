@@ -1,0 +1,35 @@
+// Imported in the hidden layer so utilities cannot unhide the chrome.
+:root[data-clean-test] {
+  [data-clean-chrome],
+  #app > header,
+  #app > footer,
+  [id^="ad-"] {
+    display: none;
+  }
+
+  #app {
+    grid-template-rows: 1fr;
+    row-gap: 0;
+  }
+
+  #app > main {
+    grid-row: 1 / -1;
+  }
+
+  #pageTest {
+    align-content: center;
+    min-height: calc(100svh - 4rem);
+  }
+
+  #typingTest > :not(#wordsWrapper),
+  #wordsWrapper > .contents,
+  #paceCaret {
+    display: none;
+  }
+
+  // Losing focus must not replace the words with an instructional overlay.
+  #words.blurred {
+    opacity: 1;
+    filter: none;
+  }
+}
