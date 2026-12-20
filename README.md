@@ -1,35 +1,25 @@
 # Monkeytype Clean
 
-Fork independente do [Monkeytype](https://github.com/monkeytypegame/monkeytype), mantido por [Marcos Santos Peres](https://github.com/marcossantosperesvw).
+Monkeytype Clean is an independent fork of [Monkeytype](https://github.com/monkeytypegame/monkeytype) with a focused typing view. The test uses the original word lists, typing engine, and result calculations.
 
-**Palavras centralizadas com fonte tamanho 4.** Os testes por tempo mostram o cronômetro, e o modo Words mostra o total concluído, como `10/50`. Os modos, os vocabulários, a correção de letras e o cálculo dos resultados vêm do Monkeytype original.
+## Typing view
 
-## Interface
+Clean mode is enabled by default. It centers the typing area and sets the default font size to `4`. Timed tests show a countdown, and Words mode shows progress such as `10/50` after you submit ten of the fifty words. Both indicators follow the typing font size. Results open automatically when the test ends.
 
-O modo clean vem ativado por padrão. Cabeçalho, logo, rodapé, configurações, avisos de foco, estatísticas ao vivo e efeitos decorativos ficam ocultos na tela de digitação. Anúncios ficam desativados por padrão, e a inicialização dispensa banners promocionais e popups de consentimento.
+The clean view hides the logo, navigation, footer, and extra live statistics on the test page. Ads are off by default. Promotional banners and the cookie prompt are skipped at startup.
 
-Ao terminar um teste, a tela de resultados abre automaticamente. As outras páginas e os modais continuam acessíveis pela paleta de comandos.
+## Keyboard controls
 
-A preferência clean é salva neste navegador, separadamente das configurações de conta do Monkeytype.
-
-## Resultados locais
-
-Este fork não envia resultados aos rankings oficiais por padrão. Tanto em desenvolvimento quanto em produção, o backend padrão é `http://localhost:5005`, em vez da API oficial. Você pode configurar um servidor próprio pela variável `BACKEND_URL` em `frontend/.env`.
-
-Sem backend e sem configurar Firebase, o frontend calcula e exibe os resultados localmente.
-
-## Atalhos
-
-| Atalho | Ação |
+| Key | Default action in this fork |
 | --- | --- |
-| `Esc` | Abrir a paleta de comandos por padrão |
-| `Tab` | Reiniciar por padrão |
+| `Esc` | Open the Monkeytype command palette |
+| `Tab` | Restart the test |
 
-Use a paleta para mudar o modo, duração, quantidade de palavras ou idioma. Procure **Toggle clean mode** ou “interface limpa” para alternar a apresentação.
+Use the command palette to change the test mode, duration, word count, or language. Search for **Toggle clean mode** to switch views. Your choice is saved in the current browser.
 
-## Rodar localmente
+## Run locally
 
-Requisitos de Node e pnpm seguem os arquivos `.nvmrc` e `package.json` do Monkeytype.
+Use the Node.js version in [`.nvmrc`](.nvmrc) and the pnpm version pinned in [`package.json`](package.json). With nvm installed, run these commands from a terminal.
 
 ```sh
 git clone https://github.com/marcossantosperesvw/monkeytype-clean.git
@@ -43,13 +33,9 @@ cp frontend/src/ts/constants/firebase-config-example.ts frontend/src/ts/constant
 pnpm dev-fe
 ```
 
-Abra http://localhost:3000. O frontend pode ser usado sem configurar contas. Para autenticação, backend e recursos de conta, consulte o [guia original de desenvolvimento](docs/CONTRIBUTING_ADVANCED.md).
+Open [localhost:3000](http://localhost:3000). The frontend calculates and displays results locally without a backend or a Firebase account. The default backend address is `http://localhost:5005`. To use your own server, set `BACKEND_URL` in `frontend/.env`. See the [upstream development guide](docs/CONTRIBUTING_ADVANCED.md) for account and backend setup.
 
-Este repositório publica o código do fork. Não é uma implantação de um site público.
-
-## Verificação
-
-No checkout completo, com dependências instaladas:
+## Verify changes
 
 ```sh
 pnpm vitest run frontend/__tests__/vite-plugins/env-config.spec.ts frontend/__tests__/components/pages/test/CleanMode.page-spec.tsx frontend/__tests__/components/pages/test/TestPage.page-spec.tsx
@@ -58,12 +44,8 @@ pnpm lint-styles
 pnpm build-fe
 ```
 
-Os testes de página cobrem o cronômetro, o contador de palavras, os resultados e o reinício.
+See the [validation notes](docs/CLEAN_MODE_VALIDATION.md) for the checks run on the local build.
 
-Consulte o [registro de validação](docs/CLEAN_MODE_VALIDATION.md) para distinguir as verificações executadas das que ainda estão pendentes.
+## Credits and license
 
-## Origem e licença
-
-Este é um fork com alterações na interface; não é o site oficial nem tem afiliação com a equipe do Monkeytype. Base inicial: [`b03a287`](https://github.com/monkeytypegame/monkeytype/commit/b03a2876651ae88743037329418e94128a29a317).
-
-O código e os créditos originais foram preservados. O projeto e suas modificações continuam sob a [GNU GPL v3](LICENSE). Veja também o [README original](docs/UPSTREAM_README.md).
+Maintained by [Marcos Santos Peres](https://github.com/marcossantosperesvw). This independent fork started from Monkeytype commit [`b03a287`](https://github.com/monkeytypegame/monkeytype/commit/b03a2876651ae88743037329418e94128a29a317) and is distributed under the [GNU GPL v3](LICENSE). The [original README](docs/UPSTREAM_README.md) includes the upstream project credits.
