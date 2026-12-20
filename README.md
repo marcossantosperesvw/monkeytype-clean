@@ -2,13 +2,13 @@
 
 Fork independente do [Monkeytype](https://github.com/monkeytypegame/monkeytype), mantido por [Marcos Santos Peres](https://github.com/marcossantosperesvw).
 
-**Na tela de digitação, apenas as palavras e o cursor.** Os modos, os vocabulários, a correção de letras e o cálculo dos resultados continuam sendo os do Monkeytype original.
+**Palavras centralizadas com fonte tamanho 4.** Os testes por tempo mostram o cronômetro, e o modo Words mostra o total concluído, como `10/50`. Os modos, os vocabulários, a correção de letras e o cálculo dos resultados vêm do Monkeytype original.
 
 ## Interface
 
-O modo clean vem ativado por padrão. Cabeçalho, rodapé, configurações, anúncios, avisos de foco, estatísticas ao vivo e efeitos decorativos ficam ocultos na página de digitação, inclusive antes da primeira tecla e ao mover o mouse.
+O modo clean vem ativado por padrão. Cabeçalho, logo, rodapé, configurações, avisos de foco, estatísticas ao vivo e efeitos decorativos ficam ocultos na tela de digitação. Anúncios ficam desativados por padrão, e a inicialização dispensa banners promocionais e popups de consentimento.
 
-Ao terminar um teste, as palavras permanecem na tela. O resultado só aparece quando solicitado. As outras páginas e os modais continuam acessíveis pela paleta de comandos.
+Ao terminar um teste, a tela de resultados abre automaticamente. As outras páginas e os modais continuam acessíveis pela paleta de comandos.
 
 A preferência clean é salva neste navegador, separadamente das configurações de conta do Monkeytype.
 
@@ -16,29 +16,16 @@ A preferência clean é salva neste navegador, separadamente das configurações
 
 Este fork não envia resultados aos rankings oficiais por padrão. Tanto em desenvolvimento quanto em produção, o backend padrão é `http://localhost:5005`, em vez da API oficial. Você pode configurar um servidor próprio pela variável `BACKEND_URL` em `frontend/.env`.
 
-Sem backend e sem configurar Firebase, os testes são calculados no frontend e seus resultados podem ser consultados com `Alt+R`. Não há sincronização com uma conta nem participação nos rankings oficiais. Ocultar o resultado é apenas uma preferência visual; o teste continua sendo calculado normalmente.
+Sem backend e sem configurar Firebase, o frontend calcula e exibe os resultados localmente.
 
 ## Atalhos
 
-Use **Alt** no Windows/Linux ou **Option** no macOS.
-
 | Atalho | Ação |
 | --- | --- |
-| `Alt+1` | Modo tempo |
-| `Alt+2` | Modo palavras |
-| `Alt+3` | Modo citações |
-| `Alt+4` | Modo zen, para escrever livremente |
-| `Alt+5` | Modo texto personalizado; abre o editor |
-| `Alt+0` | Escolher duração, quantidade de palavras ou tamanho da citação; no modo personalizado, abre o editor |
-| `Alt+L` | Escolher idioma |
-| `Alt+C` | Ativar/desativar interface clean |
-| `Alt+R` | Mostrar resultado do teste terminado |
-| `Esc` | Abrir a paleta de comandos, conforme a configuração original |
-| `Tab` | Reiniciar, conforme a configuração original |
+| `Esc` | Abrir a paleta de comandos por padrão |
+| `Tab` | Reiniciar por padrão |
 
-Na paleta, procure **Toggle clean mode** ou **Show test result**. Também é possível procurar por “interface limpa” ou “mostrar resultado”.
-
-Os atalhos adicionais só atuam na página de digitação. Não interferem nos campos dos modais, no AltGr, em composição de acentos/IME nem em teclas mantidas pressionadas. Trocar o modo usa a validação original e reinicia o teste quando necessário.
+Use a paleta para mudar o modo, duração, quantidade de palavras ou idioma. Procure **Toggle clean mode** ou “interface limpa” para alternar a apresentação.
 
 ## Rodar localmente
 
@@ -65,13 +52,13 @@ Este repositório publica o código do fork. Não é uma implantação de um sit
 No checkout completo, com dependências instaladas:
 
 ```sh
-pnpm vitest run frontend/__tests__/input/clean-shortcuts.spec.ts frontend/__tests__/vite-plugins/env-config.spec.ts frontend/__tests__/components/pages/test/CleanMode.page-spec.tsx frontend/__tests__/components/pages/test/TestPage.page-spec.tsx
+pnpm vitest run frontend/__tests__/vite-plugins/env-config.spec.ts frontend/__tests__/components/pages/test/CleanMode.page-spec.tsx frontend/__tests__/components/pages/test/TestPage.page-spec.tsx
 pnpm oxlint --type-aware --type-check --format agent frontend
 pnpm lint-styles
 pnpm build-fe
 ```
 
-Os testes de página cobrem a retenção das palavras, a exibição do resultado sob demanda, um resultado ainda em processamento, a saída do modo clean, o reinício e a troca de modo por atalho. Os testes originais usam explicitamente o fluxo de interface original.
+Os testes de página cobrem o cronômetro, o contador de palavras, os resultados e o reinício.
 
 Consulte o [registro de validação](docs/CLEAN_MODE_VALIDATION.md) para distinguir as verificações executadas das que ainda estão pendentes.
 

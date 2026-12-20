@@ -1,4 +1,3 @@
-import { createSignal } from "solid-js";
 import { z } from "zod";
 
 import { createLocalStorageSignal } from "../hooks/createLocalStorageSignal";
@@ -12,17 +11,10 @@ export const [isCleanModeEnabled, setCleanModeEnabled] =
     fallback: true,
   });
 
-export const [isCleanResultRequested, setCleanResultRequested] =
-  createSignal(false);
-
 export function isCleanTest(): boolean {
   return isCleanModeEnabled() && getVisiblePage() === "test";
 }
 
 export function toggleCleanMode(): void {
   setCleanModeEnabled((enabled) => !enabled);
-}
-
-export function requestCleanResult(): void {
-  setCleanResultRequested(true);
 }

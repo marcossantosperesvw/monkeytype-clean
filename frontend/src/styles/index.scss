@@ -1,6 +1,4 @@
 @layer hidden {
-  @import "clean-mode";
-
   // custom layer to hide elements without using !important
   // (as long as this layer is higher than custom-styles)
   // this is to fix issues with tailwinds hidden class
@@ -15,6 +13,10 @@
     pointer-events: none;
     visibility: hidden;
   }
+}
+
+@layer clean-mode {
+  @import "clean-mode";
 }
 
 @layer custom-styles {

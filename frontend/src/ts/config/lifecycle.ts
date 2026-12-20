@@ -17,6 +17,8 @@ import { deleteConfig } from "../ape/config";
 import { typedKeys } from "@monkeytype/util/objects";
 import { batch } from "solid-js";
 
+const cleanDefaultsVersion = "monkeytype-clean.defaults-v2";
+
 export async function applyConfigFromJson(json: string): Promise<void> {
   try {
     const parsedConfig = parseJsonWithSchema(
@@ -46,9 +48,18 @@ export async function loadFromLocalStorage(): Promise<void> {
   if (newConfig === undefined) {
     await resetConfig();
   } else {
+    if (localStorage.getItem(cleanDefaultsVersion) === null) {
+      const defaults = getDefaultConfig();
+      if (newConfig.fontSize === 2) newConfig.fontSize = defaults.fontSize;
+      if (newConfig.ads === "result") newConfig.ads = defaults.ads;
+      if (newConfig.quickRestart === "off") {
+        newConfig.quickRestart = defaults.quickRestart;
+      }
+    }
     await applyConfig(newConfig);
     saveFullConfigToLocalStorage(true);
   }
+  localStorage.setItem(cleanDefaultsVersion, "true");
 }
 
 const lastConfigsToApply: Set<keyof ConfigSchemas.Config> = new Set([

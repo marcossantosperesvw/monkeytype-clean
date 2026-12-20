@@ -14,13 +14,11 @@ import { clearAllSounds, playFartReverb } from "../../../audio";
 import { getConfig } from "../../../config/store";
 import { blurInputElement } from "../../../input/input-element";
 import { destroyResultAds, renderResultAds } from "../../../integrations/ads";
-import {
-  isCleanModeEnabled,
-  isCleanResultRequested,
-} from "../../../states/clean-mode";
+import { isCleanModeEnabled } from "../../../states/clean-mode";
 import { isOnline, showOfflineBanner } from "../../../states/connection";
 import { getGlarsesMode } from "../../../states/glarses-mode";
 import { skipBreakdownEvent } from "../../../states/header";
+import { getTimerText } from "../../../states/live-stats";
 import { listenForModifierKeys } from "../../../states/modifiers";
 import { listenForMonkeyKeys } from "../../../states/monkey";
 import { listenForPressedKeys } from "../../../states/pressed-keys";
@@ -50,6 +48,7 @@ import {
   isTestFinished,
 } from "../../../test/engine/state";
 import {
+  getTestTimeLimit,
   getTestSettings,
   isLongTest,
 } from "../../../test/engine/test-settings";
@@ -70,7 +69,6 @@ import * as Misc from "../../../utils/misc";
 import { Button } from "../../common/Button";
 import { LoadingCircle } from "../../common/LoadingCircle";
 import { CapsWarning } from "./CapsWarning";
-import { CleanMode } from "./CleanMode";
 import { CompositionDisplay } from "./CompositionDisplay";
 import { focusWordsEvent } from "./focus-words";
 import { FunboxTimer } from "./FunboxTimer";
@@ -181,11 +179,8 @@ export function TestPage(): JSXElement {
       duration: noAnim ? 0 : Misc.applyReducedMotion(125),
     });
   };
-  // Clean mode keeps the finished words until the result is requested.
-  // Otherwise the words fade out, then the result fades in. Rendering the
-  // result runs on the main thread: a spinner painted first (CSS, delayed)
-  // keeps animating while it's slow. The engine builds the result during
-  // the fade-out; if not, the spinner waits for it.
+  // The words fade out and the result fades in. If the engine is still
+  // building the result after the fade, show a spinner while it finishes.
   let finishDisplay: "idle" | "out" | "spinner" | "waiting" = "idle";
   // what's shown: the test, the spinner (from the words' fade-out until the
   // result renders) or the result
@@ -203,11 +198,6 @@ export function TestPage(): JSXElement {
   const isResultShown = (): boolean => getDisplay() === "result";
 
   const fadeOutForFinish = async (): Promise<void> => {
-    // Keep the finished words on screen until the result is requested.
-    if (isCleanModeEnabled() && !isCleanResultRequested()) {
-      finishDisplay = "waiting";
-      return;
-    }
     finishDisplay = "out";
     await fade(typingTestRef, "out", false);
     if (finishDisplay !== "out" || !isStillFinished()) return;
@@ -225,7 +215,6 @@ export function TestPage(): JSXElement {
   const showResultWhenBuilt = async (): Promise<void> => {
     if (finishDisplay !== "waiting" || untrack(getResultData) === null) return;
     if (!isStillFinished()) return;
-    if (isCleanModeEnabled() && !isCleanResultRequested()) return;
     finishDisplay = "idle";
     showResult();
     await fade(resultRef, "in", false);
@@ -356,19 +345,12 @@ export function TestPage(): JSXElement {
       void fadeOutForRestart();
     }),
   );
-  // The result was built: render it when allowed, outside the effect
+  // The result was built: render it outside the effect
   // (test-logic has set the result's own state by then).
   createEffect(
     on(getResultData, () => queueMicrotask(() => void showResultWhenBuilt()), {
       defer: true,
     }),
-  );
-  createEffect(
-    on(
-      () => !isCleanModeEnabled() || isCleanResultRequested(),
-      () => queueMicrotask(() => void showResultWhenBuilt()),
-      { defer: true },
-    ),
   );
   // the restart committed a new test
   createEffect(
@@ -409,10 +391,10 @@ export function TestPage(): JSXElement {
   const isFullWidth = (): boolean =>
     getConfig.maxLineWidth === 0 || getConfig.tapeMode !== "off";
   const fontSize = (): string => `${getConfig.fontSize}rem`;
+  const hasTimer = (): boolean => getTestTimeLimit() !== undefined;
 
   return (
     <>
-      <CleanMode />
       <div class="contents" data-clean-chrome>
         <MonkeyPower />
       </div>
@@ -433,6 +415,20 @@ export function TestPage(): JSXElement {
           "font-size": fontSize(),
         }}
       >
+        <Show
+          when={
+            isCleanModeEnabled() &&
+            (hasTimer() || getTestSettings().mode === "words")
+          }
+        >
+          <div
+            class="absolute inset-x-0 bottom-full mb-2 text-center leading-none text-main tabular-nums"
+            data-clean-progress
+            role={hasTimer() ? "timer" : undefined}
+          >
+            {getTimerText()}
+          </div>
+        </Show>
         <div>
           <CapsWarning />
         </div>

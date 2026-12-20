@@ -15,7 +15,7 @@ import ThemesCommands from "./lists/themes";
 import LoadChallengeCommands from "./lists/load-challenge";
 
 import { getConfig } from "../config/store";
-import { requestCleanResult, toggleCleanMode } from "../states/clean-mode";
+import { toggleCleanMode } from "../states/clean-mode";
 import { setConfig } from "../config/setters";
 import { randomizeTheme } from "../theme";
 import { showModal } from "../states/modals";
@@ -36,7 +36,7 @@ import {
 } from "../components/layout/overlays/FpsCounter";
 import { applyConfigFromJson } from "../config/lifecycle";
 import { fixSkillIssue } from "../components/layout/overlays/SkillIssueFix";
-import { getResultData, isTestFinished } from "../test/engine/state";
+import { getResultData } from "../test/engine/state";
 import { compressEventLog } from "@monkeytype/event-log/compress";
 
 const adsCommands = buildCommands("ads");
@@ -46,19 +46,10 @@ export const commands: CommandsSubgroup = {
   list: [
     {
       id: "toggleCleanMode",
-      display: "Toggle clean mode (Alt+C)",
+      display: "Toggle clean mode",
       alias: "interface limpa foco minimal",
       fa: { icon: "fa-eye-slash" },
       exec: toggleCleanMode,
-    },
-    {
-      id: "showCleanResult",
-      display: "Show test result (Alt+R)",
-      alias: "mostrar resultado estatisticas",
-      fa: { icon: "fa-chart-bar" },
-      available: isTestFinished,
-      exec: requestCleanResult,
-      shouldFocusTestUI: false,
     },
     //result
     ...ResultScreenCommands,

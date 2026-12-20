@@ -34,20 +34,19 @@ vi.mock("../../src/ts/utils/env", () => ({ isDevEnvironment: () => false }));
 
 import * as ServerConfiguration from "../../src/ts/ape/server-configuration";
 import { boot } from "../../src/ts/boot";
-import { loadFromLocalStorage } from "../../src/ts/config/lifecycle";
 import { startAuth } from "../../src/ts/auth/actions";
+import { loadFromLocalStorage } from "../../src/ts/config/lifecycle";
 import * as MerchBanner from "../../src/ts/elements/merch-banner";
 import * as Psa from "../../src/ts/elements/psa";
 import { initConnection } from "../../src/ts/states/connection";
 import { isAppReady } from "../../src/ts/states/core";
+import { showModal } from "../../src/ts/states/modals";
 
 describe("boot", () => {
   it("starts the config load and auth, then waits for both before the app is ready", async () => {
     const booted = boot();
 
-    // started before awaiting, so the first auth state change shows PSAs
     expect(initConnection).toHaveBeenCalledOnce();
-    expect(Psa.init).toHaveBeenCalledOnce();
     expect(loadFromLocalStorage).toHaveBeenCalledOnce();
     expect(startAuth).toHaveBeenCalledOnce();
 
@@ -59,7 +58,9 @@ describe("boot", () => {
     await booted;
 
     expect(isAppReady()).toBe(true);
-    expect(MerchBanner.showIfNotClosedBefore).toHaveBeenCalledOnce();
+    expect(MerchBanner.showIfNotClosedBefore).not.toHaveBeenCalled();
+    expect(Psa.init).not.toHaveBeenCalled();
+    expect(showModal).not.toHaveBeenCalled();
     expect(ServerConfiguration.sync).toHaveBeenCalledOnce();
   });
 });
